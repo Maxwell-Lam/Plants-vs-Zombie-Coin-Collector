@@ -1,0 +1,8 @@
+names:
+- silver
+- gold
+- diamonds
+nc: 3
+test: C:\Users\swash\OneDrive\Desktop\coin\datasets\test/images
+train: C:\Users\swash\OneDrive\Desktop\coin\datasets\train/images
+val: C:\Users\swash\OneDrive\Desktop\coin\datasets\valid/images
