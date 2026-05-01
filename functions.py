@@ -5,6 +5,7 @@ import secrets
 import string
 import time
 
+barOffset = 120
 
 def random_filename(length=10):
     chars = string.ascii_lowercase + string.digits
@@ -19,9 +20,9 @@ def get_window_bounds(title_contains: str):
     w = windows[0]
     return {
         "left": w.left,
-        "top": w.top,
+        "top": w.top + barOffset,
         "width": w.width,
-        "height": w.height
+        "height": w.height - barOffset
     }
 
 def screenshot_from_bounds(bounds):
@@ -64,3 +65,16 @@ def clear_directory(path):
             item.unlink()
         elif item.is_dir():
             shutil.rmtree(item)
+
+
+import mss
+import numpy as np
+from PIL import Image
+
+def capture_window(bounds):
+    with mss.mss() as sct:
+        screenshot = sct.grab(bounds)
+        img = np.array(screenshot)  # BGRA
+        img = img[:, :, :3]          # Drop alpha channel (BGR)
+        img = img[:, :, ::-1]        # BGR → RGB
+        return Image.fromarray(img)
